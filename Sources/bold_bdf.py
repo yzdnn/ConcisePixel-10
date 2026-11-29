@@ -14,19 +14,19 @@ def pick_files():
         root.withdraw()
 
         in_path = filedialog.askopenfilename(
-            title="选择要加粗的 BDF 文件",
-            filetypes=[("BDF 字体", "*.bdf *.txt"), ("所有文件", "*.*")]
+            title="选择要加粗的 BDF 文件／Select the BDF file to make bold.",
+            filetypes=[("BDF 字体／BDF font", "*.bdf *.txt"), ("所有文件／All files", "*.*")]
         )
         if not in_path:
             return None, None
 
         default_out = os.path.splitext(in_path)[0] + "-bold.bdf"
         out_path = filedialog.asksaveasfilename(
-            title="保存加粗后的字体",
+            title="保存加粗后的字体／Save the bolded font as...",
             defaultextension=".bdf",
             initialfile=os.path.basename(default_out),
             initialdir=os.path.dirname(in_path) or ".",
-            filetypes=[("BDF 字体", "*.bdf"), ("所有文件", "*.*")]
+            filetypes=[("BDF 字体／BDF font", "*.bdf"), ("所有文件／All files", "*.*")]
         )
         if not out_path:
             return None, None
@@ -34,12 +34,12 @@ def pick_files():
         return in_path, out_path
 
     except Exception as e:
-        print(f"[提示] 无法使用图形对话框（{e}），切换到命令行输入。")
-        in_path = input("请输入 BDF 文件路径: ").strip().strip('"\'')
+        print(f"[提示] 无法使用图形对话框（{e}），切换到命令行输入。／[Note] Unable to use the graphical dialog ({e}). Switching to command-line input.")
+        in_path = input("请输入 BDF 文件路径: ／Please enter the BDF file path:").strip().strip('"\'')
         if not in_path:
             return None, None
-        default_out = os.path.splitext(in_path)[0] + "-bold.bdf"
-        out_path = input(f"输出路径（回车使用 {default_out}）: ").strip().strip('"\'')
+        default_out = os.path.splitext(in_path)[0] + "-Bold.bdf"
+        out_path = input(f"输出路径／Output path（回车使用 {default_out}）: ").strip().strip('"\'')
         if not out_path:
             out_path = default_out
         return in_path, out_path
@@ -52,7 +52,7 @@ def show_success(msg):
         from tkinter import messagebox
         root = tk.Tk()
         root.withdraw()
-        messagebox.showinfo("完成", msg)
+        messagebox.showinfo("完成／OK", msg)
         root.destroy()
     except Exception:
         pass
@@ -65,7 +65,7 @@ def show_error(msg):
         from tkinter import messagebox
         root = tk.Tk()
         root.withdraw()
-        messagebox.showerror("出错了", msg)
+        messagebox.showerror("出错了／An error occurred", msg)
         root.destroy()
     except Exception:
         pass
@@ -204,19 +204,19 @@ def main():
         in_path, out_path = pick_files()
 
     if not in_path or not out_path:
-        print("已取消。")
+        print("已取消。／Canceled.")
         return
 
     try:
         n = convert(in_path, out_path)
     except Exception as e:
-        show_error(f"处理失败：\n{e}")
+        show_error(f"处理失败：／Processing failed.\n{e}")
         sys.exit(1)
 
     show_success(
-        f"加粗成功！\n"
-        f"共处理 {n} 个字符\n"
-        f"输出文件：\n{os.path.abspath(out_path)}"
+        f"加粗成功！／Success!\n"
+        f"共处理 {n} 个字符／Processed {n} glyphs.\n"
+        f"输出文件：／Output file: \n{os.path.abspath(out_path)}"
     )
 
 
