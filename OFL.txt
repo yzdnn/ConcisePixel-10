@@ -1,5 +1,11 @@
 [Concise Pixel 10]
 Copyright 2026, yzdnn (https://github.com/yzdnn)
+These fonts are free software.
+Unlimited permission is granted to use, copy, and distribute them, with or without modification, either commercially or noncommercially.
+THESE FONTS ARE PROVIDED "AS IS" WITHOUT WARRANTY.
+这些字体为自由软件。
+不论是否修改，是否商用，均可无限制地使用、复制、分发。
+这些字体以“原样”提供，不作任何担保。
 
 [BoutiqueBitmap9x9]
 2020-2022《字言字語》Cen-cyun, Liu. Luke Liu.
